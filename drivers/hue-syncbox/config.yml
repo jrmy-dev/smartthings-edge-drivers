@@ -1,0 +1,6 @@
+name: 'Hue Sync Box LAN'
+packageKey: 'hue-syncbox'
+description: 'Controls the Philips Hue Play HDMI Sync Box over its local HTTPS API: light sync on and off, sync mode, intensity and HDMI input, without the cloud.'
+permissions:
+  lan: {}
+  discovery: {}

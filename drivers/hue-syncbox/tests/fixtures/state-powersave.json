@@ -1,0 +1,119 @@
+{
+  "device": {
+    "name": "Sync Box",
+    "deviceType": "HSB2",
+    "uniqueId": "A1B2C3D4E5F6",
+    "apiLevel": 10,
+    "firmwareVersion": "2.5.4",
+    "buildNumber": 1730111208,
+    "termsAgreed": true,
+    "wifiState": "wan",
+    "ipAddress": "192.0.2.40",
+    "wifi": {
+      "ssid": "HomeWiFi",
+      "strength": 4
+    },
+    "lastCheckedUpdate": "2026-11-16T03:00:00Z",
+    "updatableBuildNumber": null,
+    "updatableFirmwareVersion": null,
+    "update": {
+      "autoUpdateEnabled": true,
+      "autoUpdateTime": 3
+    },
+    "ledMode": 1,
+    "action": "none",
+    "pushlink": "idle",
+    "capabilities": {
+      "maxIrCodes": 16,
+      "maxPresets": 16
+    },
+    "beta": false,
+    "overheating": false,
+    "bluetooth": true
+  },
+  "hue": {
+    "bridgeUniqueId": "0017880000000000",
+    "bridgeIpAddress": "192.0.2.10",
+    "groupId": "11111111-2222-4333-8444-555555555555",
+    "groups": {
+      "11111111-2222-4333-8444-555555555555": {
+        "name": "TV area",
+        "numLights": 3,
+        "active": true,
+        "owner": null
+      }
+    },
+    "connectionState": "idle"
+  },
+  "execution": {
+    "mode": "powersave",
+    "syncActive": false,
+    "hdmiActive": false,
+    "hdmiSource": "input1",
+    "hueTarget": "11111111-2222-4333-8444-555555555555",
+    "brightness": 100,
+    "lastSyncMode": "music",
+    "video": {
+      "intensity": "high",
+      "backgroundLighting": true
+    },
+    "game": {
+      "intensity": "intense",
+      "backgroundLighting": false
+    },
+    "music": {
+      "intensity": "subtle",
+      "palette": "happyEnergetic"
+    },
+    "preset": null
+  },
+  "hdmi": {
+    "input1": {
+      "name": "Set-top box",
+      "type": "settopbox",
+      "status": "linked",
+      "lastSyncMode": "video"
+    },
+    "input2": {
+      "name": "Game console",
+      "type": "generic",
+      "status": "linked",
+      "lastSyncMode": "game"
+    },
+    "input3": {
+      "name": "HDMI 3",
+      "type": "generic",
+      "status": "unplugged",
+      "lastSyncMode": "video"
+    },
+    "input4": {
+      "name": "HDMI 4",
+      "type": "generic",
+      "status": "unplugged",
+      "lastSyncMode": "video"
+    },
+    "output": {
+      "name": "TV",
+      "type": "tv",
+      "status": "linked",
+      "lastSyncMode": "video"
+    },
+    "contentSpecs": "3840 x 2160 @ 60000 - HDR10",
+    "videoSyncSupported": true,
+    "audioSyncSupported": true
+  },
+  "behavior": {
+    "inactivePowersave": 20,
+    "cecPowersave": 1,
+    "usbPowersave": 1,
+    "hpdInputSwitch": 1,
+    "arcBypassMode": 0,
+    "forceDoviNative": 0
+  },
+  "ir": {
+    "defaultCodes": true,
+    "codes": {}
+  },
+  "registrations": {},
+  "presets": {}
+}

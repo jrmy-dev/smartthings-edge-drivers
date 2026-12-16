@@ -8,6 +8,7 @@ routines can run on the hub, and control keeps working when the Internet is down
 |---|---|---|
 | [`dyson-local`](drivers/dyson-local) | Dyson HushJet Purifier Compact (HJ10) | Local MQTT ([notes](docs/protocols/dyson-hj10.md)) |
 | [`govee-lan`](drivers/govee-lan) | Govee String Lights 2S (H80C4) | Govee LAN API, scenes included ([notes](docs/protocols/govee-lan.md)) |
+| [`hue-syncbox`](drivers/hue-syncbox) | Philips Hue Play HDMI Sync Box | Local HTTPS API ([notes](docs/protocols/hue-syncbox.md)); not yet tried on a real box |
 
 ## Home Assistant
 The HJ10 also has a Home Assistant integration built from the same measurements:
@@ -41,6 +42,8 @@ The pure Lua modules run under plain Lua 5.3 in Docker; see each driver's `TESTI
 
 ## License
 [Apache-2.0](LICENSE), except `drivers/govee-lan/tools/catalogue/`, an excerpt of Govee's public
-scene catalogue kept to regenerate and test the scene packets: it is Govee's data. Not
-affiliated with, endorsed or sponsored by Dyson, Govee or Samsung SmartThings; product names
-are trademarks of their owners.
+scene catalogue kept to regenerate and test the scene packets: it is Govee's data.
+`drivers/hue-syncbox/src/root_hsb.lua` holds Signify's public `root-hsb` certificate, as
+published in [aiohuesyncbox](https://github.com/mvdwetering/aiohuesyncbox) (Apache-2.0). Not
+affiliated with, endorsed or sponsored by Dyson, Govee, Signify (Philips Hue) or Samsung
+SmartThings; product names are trademarks of their owners.
