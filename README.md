@@ -15,8 +15,20 @@ The HJ10 also has a Home Assistant integration built from the same measurements:
 cloud). It uses the `dyson-probe` tool of this repository to get the local password.
 
 ## Install
-Each driver's README gives its prerequisites and the steps to package and install it on your
-hub with the [SmartThings CLI](https://github.com/SmartThingsCommunity/smartthings-cli).
+1. Open the channel invitation, sign in with your Samsung account and enroll your hub:
+   **https://bestow-regional.api.smartthings.com/invite/o3jVyZERgmlV**
+2. Pick the driver in **Available drivers** and install it on the hub.
+3. In the SmartThings app, **Add device → Scan for nearby devices**, then fill in the device's
+   settings as its README explains.
+
+Each driver's README also gives the steps to package and install it yourself with the
+[SmartThings CLI](https://github.com/SmartThingsCommunity/smartthings-cli).
+
+## Releases
+Versions follow [semantic versioning](https://semver.org) and are cut from the
+[conventional commits](https://www.conventionalcommits.org) by `scripts/release.sh`, which
+writes [CHANGELOG.md](CHANGELOG.md), tags `vX.Y.Z`, creates the GitHub release and publishes the
+changed drivers to the channel. One version covers the whole repository.
 
 ## Layout
 - `drivers/<name>/`: one Edge driver (`config.yml`, `profiles/`, `src/`, `tests/`), its README
