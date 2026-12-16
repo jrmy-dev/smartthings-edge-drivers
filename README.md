@@ -8,6 +8,11 @@ routines can run on the hub, and control keeps working when the Internet is down
 |---|---|---|
 | [`dyson-local`](drivers/dyson-local) | Dyson HushJet Purifier Compact (HJ10) | Local MQTT ([notes](docs/protocols/dyson-hj10.md)) |
 
+## Home Assistant
+The HJ10 also has a Home Assistant integration built from the same measurements:
+[jrmy-dev/ha-dyson-hushjet](https://github.com/jrmy-dev/ha-dyson-hushjet) (HACS, local MQTT, no
+cloud). It uses the `dyson-probe` tool of this repository to get the local password.
+
 ## Install
 Each driver's README gives its prerequisites and the steps to package and install it on your
 hub with the [SmartThings CLI](https://github.com/SmartThingsCommunity/smartthings-cli).
