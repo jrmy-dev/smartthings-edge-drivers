@@ -1,0 +1,65 @@
+name: dyson-purifier
+components:
+  - id: main
+    capabilities:
+      - id: switch
+        version: 1
+      - id: airPurifierFanMode
+        version: 1
+      - id: fanSpeedPercent
+        version: 1
+      - id: dustSensor
+        version: 1
+      - id: airQualityHealthConcern
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: AirPurifier
+  - id: hepaFilter
+    label: "Electrostatic filter"
+    capabilities:
+      - id: filterState
+        version: 1
+      - id: filterStatus
+        version: 1
+  - id: activatedCarbonFilter
+    label: "Carbon filter"
+    capabilities:
+      - id: filterState
+        version: 1
+      - id: filterStatus
+        version: 1
+preferences:
+  - name: ipAddress
+    title: "IP address"
+    description: "The purifier's IP address (give it a fixed DHCP lease in your router), e.g. 192.168.1.50."
+    required: true
+    preferenceType: string
+    definition:
+      stringType: text
+      default: ""
+  - name: serial
+    title: "Serial number"
+    description: "The purifier's serial number, as XXX-XX-XXXXXXXX (from dyson-probe)."
+    required: true
+    preferenceType: string
+    definition:
+      stringType: text
+      default: ""
+  - name: localPassword
+    title: "Local password"
+    description: "The purifier's local MQTT password (from dyson-probe)."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: password
+      default: ""
+  - name: productType
+    title: "Product type"
+    description: "Dyson product type code; 897 for the HushJet Purifier Compact (HJ10)."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: "897"

@@ -1,0 +1,11 @@
+{"t": 0.0, "at": "2026-11-03T11:23:07Z", "kind": "device", "product_type": "897", "name": "Purifier", "version": "0897PF.00.01.004.0007"}
+{"t": 0.036, "at": "2026-11-03T11:23:07Z", "kind": "tcp", "port": 1883, "open": true}
+{"t": 2.3, "at": "2026-11-03T11:23:09Z", "kind": "tcp", "port": 8883, "open": false, "detail": "[WinError 10061] Aucune connexion n\u2019a pu \u00eatre \u00e9tablie car l\u2019ordinateur cible l\u2019a express\u00e9ment refus\u00e9e"}
+{"t": 2.332, "at": "2026-11-03T11:23:09Z", "kind": "connect", "detail": "Success", "port": 1883, "protocol": "3.1.1"}
+{"t": 2.335, "at": "2026-11-03T11:23:09Z", "kind": "subscribe", "topic": "#", "mid": 1, "result": 0}
+{"t": 2.342, "at": "2026-11-03T11:23:09Z", "kind": "suback", "topic": "#", "mid": 1, "granted": ["Unspecified error"]}
+{"t": 2.343, "at": "2026-11-03T11:23:09Z", "kind": "tx", "topic": "897/SERIAL-REDACTED/command", "msg": "REQUEST-CURRENT-STATE", "payload": {"msg": "REQUEST-CURRENT-STATE", "time": "2026-11-03T11:23:09Z"}}
+{"t": 2.343, "at": "2026-11-03T11:23:09Z", "kind": "tx", "topic": "897/SERIAL-REDACTED/command", "msg": "REQUEST-PRODUCT-ENVIRONMENT-CURRENT-SENSOR-DATA", "payload": {"msg": "REQUEST-PRODUCT-ENVIRONMENT-CURRENT-SENSOR-DATA", "time": "2026-11-03T11:23:09Z"}}
+{"t": 2.343, "at": "2026-11-03T11:23:09Z", "kind": "tx", "topic": "897/SERIAL-REDACTED/command", "msg": "REQUEST-CURRENT-FAULTS", "payload": {"msg": "REQUEST-CURRENT-FAULTS", "time": "2026-11-03T11:23:09Z"}}
+{"t": 62.908, "at": "2026-11-03T11:24:10Z", "kind": "disconnect", "detail": "Normal disconnection"}
+{"t": 62.908, "at": "2026-11-03T11:24:10Z", "kind": "end", "detail": "probe finished"}

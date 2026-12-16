@@ -1,0 +1,20 @@
+{
+  "t": 2.797,
+  "at": "2026-11-03T11:17:02Z",
+  "kind": "rx",
+  "topic": "897/SERIAL-REDACTED/status/current",
+  "qos": 0,
+  "retain": false,
+  "msg": "ENVIRONMENTAL-CURRENT-SENSOR-DATA",
+  "payload": {
+    "msg": "ENVIRONMENTAL-CURRENT-SENSOR-DATA",
+    "time": "2026-11-03T11:17:01.000Z",
+    "data": {
+      "sltm": "OFF",
+      "p10r": "0003",
+      "p25r": "0003",
+      "pm10": "0002",
+      "pm25": "0003"
+    }
+  }
+}

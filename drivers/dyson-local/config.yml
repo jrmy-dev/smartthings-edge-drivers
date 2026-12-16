@@ -1,0 +1,6 @@
+name: 'Dyson local'
+packageKey: 'dyson-local'
+description: 'Controls a Dyson HushJet Purifier Compact (HJ10) over its local MQTT protocol, without the Dyson cloud.'
+permissions:
+  lan: {}
+  discovery: {}

@@ -1,0 +1,38 @@
+{
+  "t": 2.749,
+  "at": "2026-11-03T11:17:02Z",
+  "kind": "rx",
+  "topic": "897/SERIAL-REDACTED/status/current",
+  "qos": 0,
+  "retain": false,
+  "msg": "CURRENT-STATE",
+  "payload": {
+    "msg": "CURRENT-STATE",
+    "time": "2026-11-03T11:17:01.000Z",
+    "mode-reason": "PUI",
+    "state-reason": "MODE",
+    "rssi": "-38",
+    "channel": "11",
+    "fqhp": "0",
+    "fghp": "0",
+    "product-state": {
+      "auto": "ON",
+      "cflr": "0100",
+      "cflt": "CARF",
+      "fnsp": "AUTO",
+      "fnst": "FAN",
+      "fpwr": "ON",
+      "hflr": "0100",
+      "hflt": "EHEP",
+      "nmdv": "0000",
+      "nmod": "OFF",
+      "rhtm": "ON",
+      "sltm": "OFF"
+    },
+    "scheduler": {
+      "srsc": "0000000000000000",
+      "dstv": "0001",
+      "tzid": "0001"
+    }
+  }
+}

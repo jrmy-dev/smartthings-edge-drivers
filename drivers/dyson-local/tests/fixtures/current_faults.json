@@ -1,0 +1,49 @@
+{
+  "t": 2.908,
+  "at": "2026-11-03T11:17:02Z",
+  "kind": "rx",
+  "topic": "897/SERIAL-REDACTED/status/faults",
+  "qos": 0,
+  "retain": false,
+  "msg": "CURRENT-FAULTS",
+  "payload": {
+    "msg": "CURRENT-FAULTS",
+    "time": "2026-11-03T11:17:01.000Z",
+    "product-errors": {
+      "com2": "OK",
+      "iuh0": "OK",
+      "iuu0": "OK",
+      "fs01": "OK",
+      "sen1": "OK",
+      "amf5": "OK"
+    },
+    "product-warnings": {
+      "fltr": "OK"
+    },
+    "module-errors": {
+      "szme": "OK",
+      "szmw": "OK",
+      "szps": "OK",
+      "szpe": "OK",
+      "szpw": "OK",
+      "szed": "OK",
+      "lspd": "OK",
+      "szpi": "OK",
+      "szpp": "OK",
+      "szhv": "OK",
+      "szbv": "OK",
+      "szav": "OK"
+    },
+    "module-warnings": {
+      "srnk": "OK",
+      "stac": "OK",
+      "strs": "OK",
+      "srmi": "OK",
+      "srmu": "OK",
+      "nwcs": "OK",
+      "nwts": "OK",
+      "nwps": "OK",
+      "nwss": "OK"
+    }
+  }
+}

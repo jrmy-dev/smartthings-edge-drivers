@@ -1,0 +1,4 @@
+requests>=2.31
+paho-mqtt>=2.0
+cryptography>=42
+zeroconf>=0.130
