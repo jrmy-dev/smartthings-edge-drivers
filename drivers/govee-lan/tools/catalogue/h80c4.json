@@ -1,0 +1,136 @@
+{
+ "data": {
+  "categories": [
+   {
+    "categoryName": "Natural",
+    "scenes": [
+     {
+      "sceneId": 14094,
+      "sceneName": "Winter",
+      "lightEffects": [
+       {
+        "sceneCode": 12328,
+        "scenceParam": "AhoAAAABAgHp6QAAAAAA7TIBRfD/AwCAAAAAABoAAnQZAAH/KwHMBAMDAAAB/v7+AAAAAAD/AQ=="
+       }
+      ]
+     },
+     {
+      "sceneId": 14095,
+      "sceneName": "Rainbow",
+      "lightEffects": [
+       {
+        "sceneCode": 22,
+        "scenceParam": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "categoryName": "Festival",
+    "scenes": [
+     {
+      "sceneId": 34445,
+      "sceneName": "Classic Christmas",
+      "lightEffects": [
+       {
+        "sceneCode": 34034,
+        "scenceParam": "AykAAv8ZAAH/cgH+FBQBABQG/38A/9aS////SYoA/08A0R8AAACAAACAAyAAAv8ZAAH/ZQP+FBQDABQD/38A/9aS/08AAACAAgD5AhoAAAABAAE+PgAAFBQDABQB/38AAACAAgD5AQ=="
+       }
+      ]
+     },
+     {
+      "sceneId": 14099,
+      "sceneName": "New Years",
+      "lightEffects": [
+       {
+        "sceneCode": 12332,
+        "scenceParam": "AikAAv8ZAAH/AAP0CQkDgBQG/wAAAP8A/38AAAD/AP8AiwD/AAD8AACAACMAAAAEAgHMZgEAFBQD/BQE/wAA/zoNHB//pB/+EAD/AACAAA=="
+       }
+      ]
+     },
+     {
+      "sceneId": 14100,
+      "sceneName": "Christmas",
+      "lightEffects": [
+       {
+        "sceneCode": 12333,
+        "scenceParam": "AikAAAAPAAH//wAAFBQC/AUGAAAA/wAAAAAAAAAAAP8AAAAAAAD8EADlACkAAAAPAAH//wAAFBQC/AUG/wAAAAAAAAAAAP8AAAAAAAAAAgD8EgDlAA=="
+       }
+      ]
+     },
+     {
+      "sceneId": 14104,
+      "sceneName": "Christmas Bell",
+      "lightEffects": [
+       {
+        "sceneCode": 12336,
+        "scenceParam": "BBoAAhkZAAH/JQL/CgoD/BQB////EQD8AACAASNiAAABAgL/AAP5DQ3/AAH5DQ0AzBQCAP8A/wAAAACAAACAASYwAAABAgL/AAH5DQ3/AAP5DQ0CchQD/wAA//8A/38AAACAAACAASY3AAABAgL/AAH5DQ3/AAP5DQ0CchQD/wAA//8A/38AAACAAACAAQ=="
+       }
+      ]
+     },
+     {
+      "sceneId": 14105,
+      "sceneName": "Candy Cane",
+      "lightEffects": [
+       {
+        "sceneCode": 12337,
+        "scenceParam": "BClQAxkAAAH//wCAFBQC8hQG/wAAAAAA////AAAAAP8AAAAAAACAAACAAClVAwUCAAH//wCAFBQB/BQG/wAA/////wAA/////wAA////FgD3AACAAClVAxkAAAH//wCAFBQC8hQGAAAA////AAAA/wAAAAAAAP8AAACAAACAAClQAwUCAAH//wCAFBQB/BQG/wAA/////wAA/////wAA////FADyAACAAA=="
+       }
+      ]
+     },
+     {
+      "sceneId": 14256,
+      "sceneName": "Christmas Tree",
+      "lightEffects": [
+       {
+        "sceneCode": 12401,
+        "scenceParam": "AyYAAAAEAgGZSwOAFBQDABQFAMgeAP8A//8AAP8AAMgeAACAAACAACkAAloZAgH/BwPRCgoB6hQG/z9CB4H//38AAP////8AiwD/AACAAACAASkAAjcUAgH/GgPiBgYB6hQG/wAA/10H////iwD/AP////8AAACAAACAAQ=="
+       }
+      ]
+     },
+     {
+      "sceneId": 14259,
+      "sceneName": "Christmas Eve",
+      "lightEffects": [
+       {
+        "sceneCode": 12404,
+        "scenceParam": "BBoAAAABAAFFQACAFBQAgBQBAAD/AACAAACAACBiAAABAgH/AAOAFBQAgBQD/38A//8A/38AAACAAACAACAgAAADAAH/AACAFBQCgBQD/wAA/38AAP8AAAD/EAD8ARoAAg8BAAFFAAPyFBQAgBQB////AAD8AACAAA=="
+       }
+      ]
+     },
+     {
+      "sceneId": 14498,
+      "sceneName": "Delivering Gifts",
+      "lightEffects": [
+       {
+        "sceneCode": 12529,
+        "scenceParam": "BBoAAAABAAEiIgKAFBQAgBQBDwHIAACAAACAACYxAAABAAH//wCAFBQD/BQF8SH///AfWf5vQN/+/xUPAACAAACAASNAAmQZAAH/AAHvERAD/BQE+A3+//INH/4d/xUPAACAAACAAh0AAv8ZAAH/AAPbZB4D/BQCAP8A/wAAFAD5AACAAQ=="
+       }
+      ]
+     },
+     {
+      "sceneId": 15314,
+      "sceneName": "Let It Snow",
+      "lightEffects": [
+       {
+        "sceneCode": 12850,
+        "scenceParam": "BR0AAAACAAH//wCAFBQD5RQCB1H/B+v/AACAAACAABoAAjIZAgH/AAPOBhAAgBQB////AACAAACAABoAAjwDAgH/AAPMAgIAjhQB////AACAAACAABoAAjICAgH/AAPRDAsAgBQB////AACAAACAABoAAjwFAgH/AAPTCgYAgBQB////AACAAACAAA=="
+       }
+      ]
+     },
+     {
+      "sceneId": 15315,
+      "sceneName": "Winter Twilight",
+      "lightEffects": [
+       {
+        "sceneCode": 12851,
+        "scenceParam": "AiYAAAABAgPLTQPOFBTNTADJFBTLSwLJFBQA6BQB/8hLAACAAACAABqBAwMCAAH/AAPMChQAgBQB/7Q8AACAEQD3AA=="
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

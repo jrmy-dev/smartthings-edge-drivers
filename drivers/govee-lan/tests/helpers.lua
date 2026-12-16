@@ -1,0 +1,37 @@
+-- Assertions shared by the test suites.
+
+local M = {}
+
+local function show(value)
+  if type(value) == "string" then return string.format("%q", value) end
+  if type(value) ~= "table" then return tostring(value) end
+  local keys = {}
+  for key in pairs(value) do keys[#keys + 1] = key end
+  table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+  local parts = {}
+  for _, key in ipairs(keys) do parts[#parts + 1] = tostring(key) .. "=" .. show(value[key]) end
+  return "{" .. table.concat(parts, ", ") .. "}"
+end
+
+local function same(a, b)
+  if type(a) ~= "table" or type(b) ~= "table" then return a == b end
+  for key, value in pairs(a) do
+    if not same(value, b[key]) then return false end
+  end
+  for key in pairs(b) do
+    if a[key] == nil then return false end
+  end
+  return true
+end
+
+function M.eq(actual, expected, what)
+  if not same(actual, expected) then
+    error(string.format("%s: expected %s, got %s", what or "value", show(expected), show(actual)), 2)
+  end
+end
+
+function M.truthy(value, what)
+  if not value then error((what or "value") .. ": expected a true value", 2) end
+end
+
+return M

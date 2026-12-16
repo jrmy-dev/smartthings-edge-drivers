@@ -1,0 +1,56 @@
+name: govee-light
+components:
+  - id: main
+    capabilities:
+      - id: switch
+        version: 1
+      - id: switchLevel
+        version: 1
+      - id: colorControl
+        version: 1
+      - id: colorTemperature
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: Light
+  - id: scene
+    label: "Scene"
+    capabilities:
+      - id: mode
+        version: 1
+# The relay keys (oikia*) keep the names of the first release so that updates keep their values.
+preferences:
+  - name: ipAddress
+    title: "IP address"
+    description: "IP address of the lights on the LAN. Give them a fixed DHCP lease on your router."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: ""
+  - name: oikiaHost
+    title: "State relay address"
+    description: "Optional: IP address of a state relay that reads the lights for the hub (see the driver README). Leave empty without one."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: ""
+  - name: oikiaPort
+    title: "State relay port"
+    description: "Optional: HTTP port of the state relay."
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 1
+      maximum: 65535
+      default: 8421
+  - name: oikiaToken
+    title: "State relay token"
+    description: "Optional: the token the state relay expects."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: password
+      default: ""

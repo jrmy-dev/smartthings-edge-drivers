@@ -1,0 +1,6 @@
+name: 'Govee LAN'
+packageKey: 'govee-lan'
+description: 'Controls Govee String Lights 2S (H80C4) over the Govee LAN API, scenes included, without the Govee cloud; an optional state relay reports their state.'
+permissions:
+  lan: {}
+  discovery: {}
