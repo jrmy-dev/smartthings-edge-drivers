@@ -1,0 +1,6 @@
+name: 'Freebox LAN'
+packageKey: 'freebox'
+description: 'Freebox (Pop, Delta, Ultra) over its local HTTPS API: Wi-Fi on and off, Internet link status and phone presence, without the cloud.'
+permissions:
+  lan: {}
+  discovery: {}

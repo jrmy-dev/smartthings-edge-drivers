@@ -1,0 +1,1 @@
+{"success":true,"result":{"type":"ethernet","rate_down":61000,"bytes_up":1200000000,"ipv4_port_range":[0,65535],"rate_up":9000,"bandwidth_up":8000000000,"ipv6":"2001:db8::1","bandwidth_down":8000000000,"media":"ftth","state":"up","bytes_down":9800000000,"ipv4":"203.0.113.10"}}

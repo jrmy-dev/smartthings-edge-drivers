@@ -1,0 +1,42 @@
+name: freebox
+components:
+  - id: main
+    label: "Wi-Fi"
+    capabilities:
+      - id: switch
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: Networking
+  - id: internet
+    label: "Internet"
+    capabilities:
+      - id: presenceSensor
+        version: 1
+preferences:
+  - name: address
+    title: "Freebox address"
+    description: "Pairing starts when the device is added and when this changes: accept the SmartThings request on the Freebox's front screen (right arrow) within 3 minutes. The app shows nothing while it waits; press Refresh to try again. Default mafreebox.freebox.fr; if the hub cannot reach it, the box's IP address (usually 192.168.1.254)."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: "mafreebox.freebox.fr"
+  - name: trackedMacs
+    title: "Phones to track"
+    description: "MAC addresses of the phones to show as presence sensors, separated by commas, e.g. aa:bb:cc:dd:ee:ff. Find them in Freebox OS > Périphériques réseau. Turn off the phone's private (random) Wi-Fi address for your home network, or use the private address it shows there."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: ""
+  - name: awayDelay
+    title: "Away after (minutes)"
+    description: "A phone counts as away once the Freebox has not seen it for this long. Phones leave the Wi-Fi while they sleep: too short a delay gives false departures."
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 1
+      maximum: 60
+      default: 10

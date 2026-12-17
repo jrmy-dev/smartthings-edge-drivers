@@ -1,0 +1,1 @@
+{"success":true,"result":{"session_token":"test-session","challenge":"test-challenge-2","password_salt":"","permissions":{"settings":false,"contacts":false,"calls":false,"explorer":false,"downloader":false,"parental":false,"pvr":false,"home":false,"camera":false,"player":false,"tv":false,"vm":false,"wdo":false,"profile":false}}}
