@@ -17,7 +17,7 @@ components:
 preferences:
   - name: address
     title: "Freebox address"
-    description: "Pairing starts when the device is added and when this changes: accept the SmartThings request on the Freebox's front screen (right arrow) within 3 minutes. The app shows nothing while it waits; press Refresh to try again. Default mafreebox.freebox.fr; if the hub cannot reach it, the box's IP address (usually 192.168.1.254)."
+    description: "After adding or changing this, accept the SmartThings request on the Freebox's front screen (right arrow) within 3 minutes; the app shows nothing while it waits. Refresh retries. Default mafreebox.freebox.fr; if the hub cannot reach it, the box's IP (usually 192.168.1.254)."
     required: false
     preferenceType: string
     definition:

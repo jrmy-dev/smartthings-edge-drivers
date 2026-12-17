@@ -39,8 +39,10 @@ local function name_of(device)
   return device.label or device.id
 end
 
+-- A presence device carries its MAC as child key. The hub may set `parent_device_id` on the
+-- Freebox device itself (to the hub's id), so that field does not tell them apart.
 local function is_child(device)
-  return device.parent_device_id ~= nil
+  return device.parent_assigned_child_key ~= nil
 end
 
 local function warn(device, message)
