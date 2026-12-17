@@ -31,7 +31,8 @@ starts with `syncbox:`.
 - [ ] Before the button: no error, attempts continue. Note the box's exact answer
       (503, or a 4xx and its code) in `docs/protocols/hue-syncbox.md`.
 - [ ] Holding the button: "paired with Sync Box <id>", the device online with its state.
-- [ ] Not holding it for a minute: "pairing failed: timeout", Refresh starts it again.
+- [ ] Not holding it for 3 minutes: "pairing failed: timeout" about 3 minutes after "pairing
+      with", Refresh starts it again.
 - [ ] Changing the IP during pairing: "the IP address changed during pairing", pairing goes on
       with the new address.
 - [ ] The hub appears as "SmartThings" in the Hue Sync app's registrations.

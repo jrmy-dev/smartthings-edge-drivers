@@ -26,7 +26,7 @@ components:
 preferences:
   - name: ipAddress
     title: "IP address"
-    description: "The Sync Box's IP address on the LAN (give it a fixed DHCP lease in your router), e.g. 192.168.1.40. Then hold the box's button until its LED blinks green to pair."
+    description: "After saving, hold the button on the Sync Box until its LED blinks green, within 3 minutes: that pairs it. The app shows nothing while it waits. The box's IP address on the LAN, e.g. 192.168.1.40 (give it a fixed DHCP lease in your router)."
     required: true
     preferenceType: string
     definition:

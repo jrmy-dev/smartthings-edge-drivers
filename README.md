@@ -8,7 +8,7 @@ routines can run on the hub, and control keeps working when the Internet is down
 |---|---|---|
 | [`dyson-local`](drivers/dyson-local) | Dyson HushJet Purifier Compact (HJ10) | Local MQTT ([notes](docs/protocols/dyson-hj10.md)) |
 | [`govee-lan`](drivers/govee-lan) | Govee String Lights 2S (H80C4) | Govee LAN API, scenes included ([notes](docs/protocols/govee-lan.md)) |
-| [`hue-syncbox`](drivers/hue-syncbox) | Philips Hue Play HDMI Sync Box | Local HTTPS API ([notes](docs/protocols/hue-syncbox.md)); not yet tried on a real box |
+| [`hue-syncbox`](drivers/hue-syncbox) | Philips Hue Play HDMI Sync Box | Local HTTPS API ([notes](docs/protocols/hue-syncbox.md)) |
 
 ## Home Assistant
 The HJ10 also has a Home Assistant integration built from the same measurements:

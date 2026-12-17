@@ -8,7 +8,8 @@ M.POLL_S = 10
 -- Consecutive failed polls before the device reads offline.
 M.OFFLINE_AFTER = 3
 -- Pairing: one registration attempt per second for a minute, while the button is held.
-M.PAIR_ATTEMPTS = 60
+-- Long enough to read the instructions and walk to the box.
+M.PAIR_WINDOW_S = 180
 M.PAIR_INTERVAL_S = 1
 -- What the box lists the hub as in the Hue Sync app.
 M.APP_NAME = "SmartThings"

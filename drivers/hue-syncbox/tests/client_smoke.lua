@@ -26,7 +26,13 @@ local function request(extra)
 end
 
 local function pair(extra)
-  local opts = { port = port, cafile = CAFILE, timeout = 1, attempts = 4, sleep = function() end }
+  -- A clock that moves one second per reading: the window counts registration attempts.
+  local clock = 0
+  local opts = { port = port, cafile = CAFILE, timeout = 1, window = 4, sleep = function() end,
+    now = function()
+      clock = clock + 1
+      return clock
+    end }
   for k, v in pairs(extra or {}) do opts[k] = v end
   return client.pair("127.0.0.1", opts)
 end
@@ -133,7 +139,7 @@ function cases.pair()
 end
 
 function cases.pairtimeout()
-  local result, kind, detail = pair({ attempts = 3 })
+  local result, kind, detail = pair({ window = 3 })
   h.eq(result, nil, "no token")
   h.eq(kind, "timeout", "timeout")
   h.eq(detail, "the button was not held within 3 s", "detail")
@@ -155,7 +161,7 @@ end
 
 function cases.paircancel()
   local calls = 0
-  local result, kind = pair({ attempts = 10, cancelled = function()
+  local result, kind = pair({ window = 10, cancelled = function()
     calls = calls + 1
     return calls > 2
   end })

@@ -162,7 +162,7 @@ local function pair(device)
   device:set_field(PAIRING, true)
   cosock.spawn(function()
     info(device, "pairing with " .. host .. ": hold the box's button until its LED blinks green (within "
-      .. syncbox.PAIR_ATTEMPTS * syncbox.PAIR_INTERVAL_S .. " s)")
+      .. syncbox.PAIR_WINDOW_S .. " s)")
     local ok, result, kind, detail = pcall(client.pair, host, {
       cancelled = function() return host_of(device) ~= host end,
     })

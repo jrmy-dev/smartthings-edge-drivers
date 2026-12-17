@@ -152,7 +152,8 @@ end
 -- { token, unique_id, chain_only } or nil, kind, detail; kind adds "refused" and "timeout" to
 -- request's kinds, and "cancelled" once opts.cancelled() is true. A registration attempt that
 -- does not get through is tried again, as the box may drop a connection while its LED starts.
--- opts: attempts, interval, cafile, timeout, port, sleep (tests), cancelled.
+-- The window is measured in time: each attempt also spends a TLS handshake.
+-- opts: window, interval, cafile, timeout, port, sleep and now (tests), cancelled.
 function M.pair(host, opts)
   opts = opts or {}
   local base = { host = host, cafile = opts.cafile, timeout = opts.timeout, port = opts.port }
@@ -177,12 +178,16 @@ function M.pair(host, opts)
     return nil, "mismatch", "the certificate is " .. device.cn .. ", the box says " .. unique_id
   end
 
-  local attempts = opts.attempts or syncbox.PAIR_ATTEMPTS
+  local window = opts.window or syncbox.PAIR_WINDOW_S
+  local now = opts.now or socket.gettime
+  local deadline = now() + window
   local interval = opts.interval or syncbox.PAIR_INTERVAL_S
   local sleep = opts.sleep or socket.sleep
   local registration = { appName = syncbox.APP_NAME, instanceName = syncbox.INSTANCE_NAME }
   local cancelled = opts.cancelled or function() return false end
-  for attempt = 1, attempts do
+  local attempt = 0
+  while true do
+    attempt = attempt + 1
     if attempt > 1 then sleep(interval) end
     if cancelled() then return nil, "cancelled", "pairing cancelled" end
     local r, r_kind, r_detail = request("POST", "/api/v1/registrations",
@@ -198,8 +203,9 @@ function M.pair(host, opts)
     elseif not syncbox.awaits_button(r.status, r.body) then
       return nil, "refused", "HTTP " .. r.status .. ": " .. syncbox.message(r.body)
     end
+    if now() >= deadline then break end
   end
-  return nil, "timeout", "the button was not held within " .. attempts * interval .. " s"
+  return nil, "timeout", "the button was not held within " .. window .. " s"
 end
 
 return M

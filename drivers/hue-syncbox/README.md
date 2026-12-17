@@ -3,8 +3,9 @@
 A LAN Edge driver for the Philips Hue Play HDMI Sync Box. The SmartThings hub talks to the box
 over its local HTTPS API: no Hue cloud, and routines keep working with the Internet down.
 
-> **Status: not yet tried on a real box.** The driver is tested against recorded state and a
-> fake box over real TLS (`TESTING.md`); the checks on a hub and a box are still to do.
+> **Status:** tested on a SmartThings hub with a real Sync Box: pairing, the certificate
+> name check, reading, and every command but the HDMI input. Automated tests run against
+> recorded state and a fake box over real TLS (`TESTING.md`).
 
 The device "Sync Box" exposes:
 - `switch`: the light sync on or off. On also wakes the box from standby;
@@ -49,9 +50,11 @@ smartthings edge:drivers:install <driverId> --hub <hubId> --channel <channelId>
 1. In the SmartThings app: Add device → Scan for nearby devices. One "Sync Box" appears. The
    driver handles **one box**: once the device exists, further scans create nothing.
 2. Open it → Settings and fill in "IP address".
-3. Within a minute, **hold the box's button** until its LED blinks green. The device comes
-   online with the box's state. If the minute passes, press Refresh on the device and hold the
-   button again.
+3. **Right after saving, go to the box and hold its button** until its LED blinks green. The
+   driver waits 3 minutes for it, but the SmartThings app does not show that it is waiting:
+   the device just stays offline until the box answers. Once paired, it comes online with the
+   box's state.
+4. Missed the 3 minutes? Open the device, pull down to refresh, and hold the button again.
 
 If the box forgets the hub (registration removed in the Hue Sync app, box reset), the device
 goes offline and the logs say so: press Refresh, then hold the button.
