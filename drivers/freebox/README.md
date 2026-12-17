@@ -4,8 +4,9 @@ A LAN Edge driver for the Freebox (Freebox OS API v8 and later: Pop, Delta, Ultr
 SmartThings hub talks to the box over its local HTTPS API: no cloud, and routines keep working
 with the Internet down.
 
-> **Status:** not yet tested on a real box. Automated tests run against documented answers and a
-> fake box over real TLS (`TESTING.md`).
+> **Status:** tested on a SmartThings hub with a Freebox Ultra: pairing, the certificate checks,
+> the Internet link and phone presence. The Wi-Fi switch is not tested yet. Automated tests run
+> against documented answers and a fake box over real TLS (`TESTING.md`).
 
 The device "Freebox" exposes:
 - `switch` (component "Wi-Fi"): the box's Wi-Fi, every band and network, on or off. Needs a right
@@ -30,8 +31,13 @@ standard capability for them), and more than one box per hub.
 - Every Freebox's certificate chains to those roots, so the driver also checks that the
   certificate names `mafreebox.freebox.fr`, the name a Freebox answers to on its own LAN, and
   refuses anything else before sending a request. The hub asks for that name whatever the address
-  you give, so the box's IP address is as safe as the name. If the hub cannot read the
-  certificate's names, the driver logs it once and then checks the chain only.
+  you give, so the box's IP address is as safe as the name.
+- Each box's certificate also carries its own name (`<id>.fbxos.fr`). The driver pins it when you
+  pair, and refuses another box's certificate before sending anything, the app token included.
+  After Free replaces your box, delete the device and add it again to pair the new one.
+  Some hubs cannot read the certificate's alternative names (the hub tested here cannot): this
+  check is then what binds the driver to your box. A hub that can read neither checks the chain
+  only, and the driver logs it once.
 - The app token is kept in the device's driver data and never logged. MAC addresses and the box's
   host names are never logged either.
 
@@ -97,7 +103,8 @@ standby set in Freebox OS can still turn the Wi-Fi off on its own.
 4. To stop tracking a phone, remove its address from the list: its device is deleted. Deleting the
    presence device alone does not stop it: it comes back at the next read.
 
-A phone is present as soon as the box sees it, and away once the box has not seen it for
+A phone is present as soon as the box sees it on its network (on the Wi-Fi: associated with it),
+and away once the box has not seen it for
 "Away after" minutes (10 by default). Phones leave the Wi-Fi while they sleep; a short delay gives
 false departures, a long one late ones.
 

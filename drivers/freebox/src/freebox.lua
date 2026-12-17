@@ -136,9 +136,20 @@ function M.host_unknown(code)
   return code == "noent" or code == "not_found" or code == "invalid_id"
 end
 
+-- Whether an active host is still connected. The box keeps a host `active` for a few minutes
+-- after it leaves, but drops its `access_point` as soon as it leaves the Wi-Fi: a host counts
+-- only while it has one, and on the Wi-Fi only with its `wifi_information`.
+local function connected(result)
+  local access_point = result.access_point
+  if type(access_point) ~= "table" then return false end
+  if access_point.connectivity_type ~= "wifi" then return true end
+  return type(access_point.wifi_information) == "table"
+end
+
 -- A LAN host to what presence needs: { seen, last_reachable, name }.
--- - seen: the box counts it active. A phone associated with the Wi-Fi stays active while it
---   sleeps; an inactive host may keep stale Wi-Fi details, which are not looked at;
+-- - seen: the box counts it active and, on the Wi-Fi, associated. A phone associated with the
+--   Wi-Fi stays so while it sleeps; an inactive host may keep stale Wi-Fi details, which do not
+--   make it seen;
 -- - last_reachable: `last_time_reachable` (Unix seconds), or nil;
 -- - name: the box's name for it, used once to label a new presence device.
 function M.host(result)
@@ -147,7 +158,7 @@ function M.host(result)
   local name = result.primary_name
   if type(name) ~= "string" or name == "" then name = nil end
   return {
-    seen = result.active == true,
+    seen = result.active == true and connected(result),
     last_reachable = last and last > 0 and last or nil,
     name = name,
   }

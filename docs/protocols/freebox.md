@@ -12,13 +12,17 @@ https://dev.freebox.fr/sdk/os/ has an older copy); Home Assistant's
 - HTTPS on port 443, HTTP/1.1, JSON bodies. The driver polls.
 - On the LAN the box answers to `mafreebox.freebox.fr` (the box's DNS resolves it) or its LAN IP
   address, `192.168.1.254` by default.
-- The leaf certificate names the box's remote-access domain `<id>.fbxos.fr` and
-  `mafreebox.freebox.fr` in its subjectAltName, and is served with an intermediate that chains to
+- The leaf certificate's common name is the box's remote-access domain `<id>.fbxos.fr` (checked
+  on an Ultra, 2026-12-17); its subjectAltName has that, `mafreebox.freebox.fr` and
+  `mafreebox6.freebox.fr`. It is served with an intermediate that chains to
   one of Free's two roots (`drivers/freebox/src/root_cas.lua`, SHA-256 fingerprints there and in
   `tests/check_roots.sh`). A leaf without key identifiers is expected; OpenSSL accepts it.
 - The driver pins those two roots, sends `mafreebox.freebox.fr` as the TLS server name and HTTP
   `Host` whatever the address, and refuses a leaf whose names do not include it, before sending
   anything. An IP address is therefore as safe as the name.
+- The driver also pins the leaf's common name at pairing and refuses another box's leaf. The hub
+  tested (2026-12-17) reads the common name but not the subjectAltName, so there this pin is the
+  check that tells the paired box from another Freebox.
 
 ## Answers
 `GET /api_version` (no envelope) gives `api_base_url` (`/api/`) and `api_version` (e.g. `"16.1"`):
@@ -63,6 +67,12 @@ Freebox »), not granted by default.
 The interfaces are `pub` (the main network) and `wifiguest`. One host is read by its id
 (`ether-` and the lowercase MAC) rather than the whole list (`lan/browser/pub/`), which Home
 Assistant fetches on every poll.
+
+A host counts as seen while it is `active` and has an `access_point`, with
+`access_point.wifi_information` when its `connectivity_type` is `wifi`. The box keeps a host
+`active` for a few minutes after it leaves the Wi-Fi, but drops its `access_point` at once
+(observed on the Ultra, 2026-12-17: a phone that left the Wi-Fi had no `access_point` 18 s later
+and stayed `active`, `reachable`, about 4 minutes).
 
 ## Not used
 - Guest Wi-Fi: no on/off flag. A guest network is a temporary key (`POST wifi/custom_key/`,

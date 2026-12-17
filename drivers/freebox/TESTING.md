@@ -28,24 +28,25 @@ In Docker (alpine, Lua 5.3, luasocket, LuaSec, openssl), as for the other driver
     at the handshake, a box that hangs, a box that is down.
 - `src/init.lua` is only parsed. It needs the hub, see below.
 
-## On a hub and a box (not done yet)
+## On a hub and a box
+Done 2026-12-17 on a Freebox Ultra, the hub on Wi-Fi; unticked items are not tested yet.
 Keep `smartthings edge:drivers:logcat <driverId> --hub-address <hub IP>` open; every driver line
 starts with `freebox:`. Note what you measure in `docs/protocols/freebox.md`.
 
 ### TLS and the address on the hub, first
-- [ ] Add the device with the default address. Logcat shows "asking mafreebox.freebox.fr for an
+- [ ] Add the device with the default address (not tried: tested with the box's IP). Logcat shows "asking mafreebox.freebox.fr for an
       authorization" then the `PAIRING:` line, and no TLS error. This checks that the hub's `ssl`
       takes both roots as PEM contents in `cafile` (stock LuaSec wants a path) and that the hub
       resolves `mafreebox.freebox.fr`.
-- [ ] If it fails with `unreachable`: set the address to the box's IP; pairing starts again.
-      Note which address works in the README.
-- [ ] Logcat does **not** show "this hub cannot read the certificate's names". If it does, only
-      the chain is checked, which the README must say.
+- [x] The box's IP address: pairing works, no TLS error. The hub takes both roots as PEM contents.
+- [x] This hub cannot read the subjectAltName but reads the common name: the box's identity is
+      pinned and logcat does not show "this hub cannot read the certificate's names".
 
 ### Pairing
-- [ ] The request appears on the box's screen as "SmartThings" / "SmartThings Hub"; note how to
+- [x] The request appears on the box's screen as "SmartThings" / "SmartThings Hub"; note how to
       accept it on this model (arrow, "Oui").
-- [ ] Accepting: "paired with the Freebox", the device online, Wi-Fi and Internet shown.
+- [x] Accepting (right arrow): "paired with the Freebox", the device online, Wi-Fi and Internet
+      shown.
 - [ ] Refusing: "pairing failed: denied", Refresh starts it again.
 - [ ] Not answering: note when the box gives up ("pairing failed: timeout"): before or after the
       driver's 3 minutes.
@@ -65,14 +66,14 @@ starts with `freebox:`. Note what you measure in `docs/protocols/freebox.md`.
 - [ ] With the right (ticked in Freebox OS): off and on work, the box answers the new state.
 
 ### Presence
-- [ ] A phone's MAC in "Phones to track": its device appears within 30 s, named after the box's
-      name for it; a typo in a MAC is logged as ignored.
+- [x] A phone's MAC in "Phones to track": its device appears within 30 s, named after the box's
+      name for it. (A typo in a MAC: not tried.)
 - [ ] The phone asleep at home for an hour: stays present (note any false departure).
-- [ ] Leaving home: away about "Away after" minutes later. Coming back: present within 30 s of
-      joining the Wi-Fi.
+- [x] Leaving the Wi-Fi: away about "Away after" minutes later (1 minute set: away in under a
+      minute and a half). Coming back: present within 30 s of joining the Wi-Fi.
 - [ ] A phone on the guest Wi-Fi counts as present.
 - [ ] Removing the MAC: its device is deleted.
-- [ ] Logcat never shows a MAC, a host name or a token.
+- [x] Logcat never shows a MAC, a host name or a token.
 
 ### Errors
 - [ ] Authorization revoked in Freebox OS: the device offline, logcat asks to press Refresh and

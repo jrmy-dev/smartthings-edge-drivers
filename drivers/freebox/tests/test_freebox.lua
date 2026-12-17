@@ -108,6 +108,22 @@ return {
       { seen = false, last_reachable = 1793370000, name = "Phone 2" }, "host")
   end },
 
+  { "an active host that left the Wi-Fi is not seen", function()
+    local host = result("host-associated.json")
+    host.access_point = nil
+    h.eq(freebox.host(host).seen, false, "still active, no access point")
+    host.access_point = { connectivity_type = "wifi" }
+    h.eq(freebox.host(host).seen, false, "still active, no Wi-Fi details")
+  end },
+
+  { "a wired host goes by active", function()
+    local host = result("host-associated.json")
+    host.access_point = { connectivity_type = "ethernet" }
+    h.eq(freebox.host(host).seen, true, "wired")
+    host.active = false
+    h.eq(freebox.host(host).seen, false, "inactive")
+  end },
+
   { "a host of unexpected shape", function()
     h.eq(freebox.host(nil), { seen = false }, "nothing")
     h.eq(freebox.host({ active = "yes", last_time_reachable = 0, primary_name = "" }), { seen = false }, "odd values")

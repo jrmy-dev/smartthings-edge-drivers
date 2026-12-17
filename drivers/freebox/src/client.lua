@@ -12,8 +12,10 @@
 -- Either way the hub sends `mafreebox.freebox.fr` as the TLS server name (SNI) and as the HTTP
 -- Host, and checks the certificate against that name, so an IP address is as safe as the name.
 --
--- When this runtime cannot read the certificate's names, only the chain is checked (logged once
--- by the driver): any Freebox would then be accepted at that address.
+-- Each box's leaf also has its own common name, `<id>.fbxos.fr`. It is pinned when the box is
+-- paired, and each request checks it before anything, the token included, is sent: some hubs
+-- cannot read the subjectAltName, and that check is then what tells this box from another
+-- Freebox. A runtime that can read neither checks the chain only (logged once by the driver).
 
 local cosock = require "cosock"
 local ssl = require "cosock.ssl"
@@ -43,22 +45,28 @@ function M.tls_params(cafile)
   }
 end
 
--- The leaf's DNS names (its subjectAltName dNSName entries, else its common name, as RFC 6125
--- requires), lower case, or nil when this runtime cannot read the certificate.
-local function names_of(conn)
+-- The leaf's subjectAltName DNS names, lower case, or nil when this runtime cannot read them.
+local function names_of(cert)
   local ok, names = pcall(function()
-    local cert = conn:getpeercertificate()
     local found = {}
     local extensions = cert:extensions()
     local san = extensions and extensions["2.5.29.17"]
     for _, name in ipairs(san and san.dNSName or {}) do found[#found + 1] = name:lower() end
-    if #found > 0 then return found end
-    for _, entry in ipairs(cert:subject()) do
-      if entry.name == "commonName" or entry.oid == "2.5.4.3" then found[#found + 1] = entry.value:lower() end
-    end
     return found
   end)
   if ok and type(names) == "table" and #names > 0 then return names end
+  return nil
+end
+
+-- The leaf's common name, lower case: the box's own `<id>.fbxos.fr`, or nil when this runtime
+-- cannot read it.
+local function common_name_of(cert)
+  local ok, name = pcall(function()
+    for _, entry in ipairs(cert:subject()) do
+      if entry.name == "commonName" or entry.oid == "2.5.4.3" then return entry.value:lower() end
+    end
+  end)
+  if ok and type(name) == "string" and name ~= "" then return name end
   return nil
 end
 
@@ -148,13 +156,16 @@ local function exchange(conn, opts)
 end
 
 -- One request; opts: host, port, method, path, session (the session token), body (a table, sent
--- as JSON), cafile, timeout. Returns { status, body (decoded JSON or nil), chain_only } or nil,
--- kind, detail; kind is one of:
+-- as JSON), cafile, timeout, identity (the paired box's common name, if known). Returns
+-- { status, body (decoded JSON or nil), names_read, identity } or nil, kind, detail; kind is one
+-- of:
 -- - "unreachable": no connection, timeout, or the connection dropped;
 -- - "tls": handshake refused, e.g. a certificate that does not chain to Free's roots;
--- - "mismatch": the certificate does not name mafreebox.freebox.fr, nothing was sent;
+-- - "mismatch": the certificate does not name mafreebox.freebox.fr, or is another box's than
+--   `identity`; nothing was sent;
 -- - "invalid": not an HTTP answer.
--- `chain_only` is true when the runtime could not read the certificate's names.
+-- `names_read` is false when the runtime could not read the subjectAltName; `identity` is the
+-- certificate's common name, or nil when the runtime could not read it.
 function M.request(opts)
   local timeout = opts.timeout or M.TIMEOUT_S
   local tcp = socket.tcp()
@@ -177,16 +188,26 @@ function M.request(opts)
     local kind = tostring(shake_err):find("timeout", 1, true) and "unreachable" or "tls"
     return nil, kind, "handshake: " .. tostring(shake_err)
   end
-  local names = names_of(conn)
+  local cert_ok, cert = pcall(conn.getpeercertificate, conn)
+  if not cert_ok then cert = nil end
+  local names = cert and names_of(cert)
   if names and not names_include(names, freebox.TLS_NAME) then
     conn:close()
     return nil, "mismatch", "the certificate is for " .. table.concat(names, ", ") .. ", not "
       .. freebox.TLS_NAME
   end
+  local identity = cert and common_name_of(cert)
+  if opts.identity and identity and identity ~= opts.identity then
+    conn:close()
+    return nil, "mismatch", "the certificate is another Freebox's than the one paired"
+  end
   local ok_exchange, response, kind, detail = pcall(exchange, conn, opts)
   conn:close()
   if not ok_exchange then return nil, "invalid", tostring(response) end
-  if response then response.chain_only = names == nil end
+  if response then
+    response.names_read = names ~= nil
+    response.identity = identity
+  end
   return response, kind, detail
 end
 
@@ -198,9 +219,11 @@ end
 
 -- A box: where it is and, once paired, its app token. Calls return true, result or false, code,
 -- detail; code is an API error code ("invalid_token", "insufficient_rights", "noent", ...) or
--- one of request's kinds. Fields after a call: permissions (the session's rights), chain_only.
--- opts: host, port, cafile, timeout, app_token, on_session (called with the permissions of each
--- new session).
+-- one of request's kinds. Fields after a call: permissions (the session's rights), identity (the
+-- box's common name, pinned at the first answer when opts gave none), chain_only (true when
+-- neither the name nor the identity could be checked).
+-- opts: host, port, cafile, timeout, app_token, identity, on_session (called with the
+-- permissions of each new session).
 local Box = {}
 Box.__index = Box
 
@@ -214,9 +237,12 @@ function Box:raw(method, path, body, session)
   local response, kind, detail = M.request({
     host = o.host, port = o.port, cafile = o.cafile, timeout = o.timeout,
     method = method, path = path, body = body, session = session,
+    identity = self.identity or o.identity,
   })
   if not response then return false, kind, detail end
-  self.chain_only = response.chain_only
+  self.identity = self.identity or o.identity or response.identity
+  -- The identity checks this answer only when its certificate showed one.
+  self.chain_only = not response.names_read and not (self.identity and response.identity)
   if path == "/api_version" then
     if response.status ~= 200 or type(response.body) ~= "table" then
       return false, "invalid", "GET /api_version answered HTTP " .. response.status
@@ -291,7 +317,7 @@ function Box:call_open_session(method, path, body)
 end
 
 -- Pairing: asks the box for an app token, then waits for the person to accept it on the box.
--- Returns { app_token, chain_only } or nil, kind, detail; kind adds the pairing outcomes ("denied",
+-- Returns { app_token, identity, chain_only } or nil, kind, detail; kind adds the pairing outcomes ("denied",
 -- "timeout", "unknown", "invalid") and "cancelled" (once opts.cancelled() is true) to the
 -- call's codes. The token is only returned once granted: a token never accepted is useless.
 -- opts: the box's, plus window, interval, sleep and now (tests), cancelled, on_request (called
@@ -324,7 +350,9 @@ function M.pair(opts)
     -- A check that does not get through is tried again until the deadline.
     if track_ok then
       local status = freebox.pair_status(track)
-      if status == "granted" then return { app_token = app_token, chain_only = box.chain_only } end
+      if status == "granted" then
+        return { app_token = app_token, identity = box.identity, chain_only = box.chain_only }
+      end
       if status ~= "pending" then return nil, status, freebox.PAIR_MESSAGES[status] end
     elseif track ~= "unreachable" then
       return nil, track, track_detail

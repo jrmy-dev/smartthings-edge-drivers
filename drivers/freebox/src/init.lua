@@ -19,6 +19,8 @@ local DNI_PREFIX = "freebox-"
 
 -- Persisted: the app token (secret, never logged).
 local APP_TOKEN = "freebox_app_token"
+-- The paired box's certificate common name, pinned with the token.
+local IDENTITY = "freebox_identity"
 -- Transient, on the Freebox device.
 local BOX = "freebox_box"
 local FAILURES = "freebox_failures"
@@ -86,6 +88,7 @@ local function box_of(device)
   box = client.box({
     host = address,
     app_token = token,
+    identity = device:get_field(IDENTITY),
     on_session = function(permissions)
       if freebox.has_right(permissions, freebox.SETTINGS_RIGHT) then
         clear_warning(device, "right")
@@ -122,6 +125,10 @@ local function note_transport(device, box, code, detail)
   if box and box.chain_only then
     warn_once(device, "chain_only", "this hub cannot read the certificate's names: only its chain to "
       .. "Free's roots is checked")
+  end
+  -- A box paired before identities were pinned gets its own at its next answer.
+  if box and box.identity and not device:get_field(IDENTITY) and device:get_field(APP_TOKEN) then
+    device:set_field(IDENTITY, box.identity, { persist = true })
   end
   if code == "mismatch" then
     warn_once(device, "mismatch", tostring(detail) .. ": the address does not lead to a Freebox")
@@ -230,6 +237,7 @@ end
 
 local function forget_token(device)
   device:set_field(APP_TOKEN, nil, { persist = true })
+  device:set_field(IDENTITY, nil, { persist = true })
   device:set_field(BOX, nil)
   device:offline()
   set_children_online(device, false)
@@ -335,6 +343,7 @@ local function pair(driver, device)
       return
     end
     device:set_field(APP_TOKEN, result.app_token, { persist = true })
+    device:set_field(IDENTITY, result.identity, { persist = true })
     device:set_field(FAILURES, 0)
     device:set_field(WARNED, nil)
     info(device, "paired with the Freebox")
