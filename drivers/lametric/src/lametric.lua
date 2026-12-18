@@ -23,6 +23,9 @@ M.NOTIFICATION_SOUNDS = {
   "thunder", "water1", "water2", "win", "win2", "wind", "wind_short",
 }
 
+-- Preference option keys must match ^\w+$: the one sound with a dash is offered as knock_knock.
+local SOUND_ALIASES = { knock_knock = "knock-knock" }
+
 local function index_of(list, value)
   for i, item in ipairs(list) do
     if item == value then return i end
@@ -164,7 +167,7 @@ function M.notification(text, prefs)
   local cycles = math.tointeger(prefs.cycles) or 1
   if cycles < 1 then cycles = 1 end
   local model = { cycles = cycles, frames = { frame } }
-  local sound = prefs.sound
+  local sound = SOUND_ALIASES[prefs.sound] or prefs.sound
   if type(sound) == "string" and sound ~= "" and sound ~= "none" then
     local category
     if sound:match("^alarm%d+$") then

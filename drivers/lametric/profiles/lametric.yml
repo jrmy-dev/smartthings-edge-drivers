@@ -59,7 +59,7 @@ preferences:
         dog: "dog"
         dog2: "dog2"
         energy: "energy"
-        knock-knock: "knock-knock"
+        knock_knock: "knock-knock"
         letter_email: "letter_email"
         lose1: "lose1"
         lose2: "lose2"

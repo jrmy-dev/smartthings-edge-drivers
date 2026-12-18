@@ -89,6 +89,7 @@ return {
         sound = { category = "notifications", id = "positive1", ["repeat"] = 1 } },
     }, "body")
     h.eq(select(3, lametric.notification("x", { sound = "alarm3" })).model.sound.category, "alarms", "alarm category")
+    h.eq(select(3, lametric.notification("x", { sound = "knock_knock" })).model.sound.id, "knock-knock", "preference key")
     h.eq(select(3, lametric.notification("x", { priority = "urgent", cycles = 0 })).priority, "info", "unknown priority")
     h.eq(select(3, lametric.notification("x", { cycles = 0 })).model.cycles, 1, "at least one cycle")
     h.eq(select(3, lametric.notification("x", { sound = "none", icon = "" })).model, { cycles = 1, frames = { { text = "x" } } }, "none")
