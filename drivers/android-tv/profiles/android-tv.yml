@@ -1,0 +1,39 @@
+name: android-tv
+components:
+  - id: main
+    capabilities:
+      - id: switch
+        version: 1
+      - id: keypadInput
+        version: 1
+      - id: mediaPlayback
+        version: 1
+      - id: mediaTrackControl
+        version: 1
+      - id: tvChannel
+        version: 1
+      - id: audioVolume
+        version: 1
+      - id: audioMute
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: Television
+preferences:
+  - name: macAddress
+    title: "MAC address (to turn on)"
+    description: "Needed only to turn the TV on from deep standby, when it leaves the network: the hub then wakes it with Wake-on-LAN. Shown in the TV's network settings or your router, like AA:BB:CC:DD:EE:FF. Use the address of the connection the TV uses (Ethernet or Wi-Fi)."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: ""
+  - name: pairingCode
+    title: "Pairing code"
+    description: "When the device is added, or after Refresh on a TV that is not paired, the TV shows a 6-character code: type it here and save. The first time only, the hub first makes its key, which takes 3 to 20 minutes: the code appears on the TV after that. Keep the TV on meanwhile."
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: ""

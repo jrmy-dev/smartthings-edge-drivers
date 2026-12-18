@@ -1,0 +1,6 @@
+name: 'Android TV LAN'
+packageKey: 'android-tv'
+description: 'Controls Android TV and Google TV devices over the local Android TV Remote protocol, as the Google TV app does: power, keys, playback, channels and volume, without the cloud.'
+permissions:
+  lan: {}
+  discovery: {}

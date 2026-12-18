@@ -6,6 +6,7 @@ routines can run on the hub, and control keeps working when the Internet is down
 
 | Driver | Device | Protocol |
 |---|---|---|
+| [`android-tv`](drivers/android-tv) | Android TV and Google TV (tested: Freebox Player Pop) | Android TV Remote v2, as the Google TV app ([notes](docs/protocols/android-tv.md)) |
 | [`dyson-local`](drivers/dyson-local) | Dyson HushJet Purifier Compact (HJ10) | Local MQTT ([notes](docs/protocols/dyson-hj10.md)) |
 | [`freebox`](drivers/freebox) | Freebox Pop, Delta, Ultra | Freebox OS local HTTPS API: Wi-Fi, Internet link, phone presence ([notes](docs/protocols/freebox.md)) |
 | [`govee-lan`](drivers/govee-lan) | Govee String Lights 2S (H80C4) | Govee LAN API, scenes included ([notes](docs/protocols/govee-lan.md)) |
@@ -48,5 +49,5 @@ scene catalogue kept to regenerate and test the scene packets: it is Govee's dat
 published in [aiohuesyncbox](https://github.com/mvdwetering/aiohuesyncbox) (Apache-2.0).
 `drivers/freebox/src/root_cas.lua` holds Free's two public root certificates, as published in
 the [Freebox OS documentation](https://dev.freebox.fr/sdk/os/). Not affiliated with, endorsed or
-sponsored by Dyson, Free, Govee, Signify (Philips Hue) or Samsung SmartThings; product names
+sponsored by Dyson, Free, Google, Govee, Signify (Philips Hue) or Samsung SmartThings; product names
 are trademarks of their owners.
