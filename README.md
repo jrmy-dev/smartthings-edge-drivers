@@ -11,6 +11,7 @@ routines can run on the hub, and control keeps working when the Internet is down
 | [`freebox`](drivers/freebox) | Freebox Pop, Delta, Ultra | Freebox OS local HTTPS API: Wi-Fi, Internet link, phone presence ([notes](docs/protocols/freebox.md)) |
 | [`govee-lan`](drivers/govee-lan) | Govee String Lights 2S (H80C4) | Govee LAN API, scenes included ([notes](docs/protocols/govee-lan.md)) |
 | [`hue-syncbox`](drivers/hue-syncbox) | Philips Hue Play HDMI Sync Box | Local HTTPS API ([notes](docs/protocols/hue-syncbox.md)) |
+| [`lametric`](drivers/lametric) | LaMetric Time | Local API v2: notifications, volume, brightness ([notes](docs/protocols/lametric.md)) |
 
 ## Home Assistant
 The HJ10 also has a Home Assistant integration built from the same measurements:
@@ -49,5 +50,5 @@ scene catalogue kept to regenerate and test the scene packets: it is Govee's dat
 published in [aiohuesyncbox](https://github.com/mvdwetering/aiohuesyncbox) (Apache-2.0).
 `drivers/freebox/src/root_cas.lua` holds Free's two public root certificates, as published in
 the [Freebox OS documentation](https://dev.freebox.fr/sdk/os/). Not affiliated with, endorsed or
-sponsored by Dyson, Free, Google, Govee, Signify (Philips Hue) or Samsung SmartThings; product names
+sponsored by Dyson, Free, Google, Govee, LaMetric, Signify (Philips Hue) or Samsung SmartThings; product names
 are trademarks of their owners.

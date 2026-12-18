@@ -1,0 +1,6 @@
+name: 'LaMetric Time LAN'
+packageKey: 'lametric'
+description: 'Shows notifications on a LaMetric Time from routines and controls its volume, brightness, screensaver and apps over the local API, without the cloud.'
+permissions:
+  lan: {}
+  discovery: {}
