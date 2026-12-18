@@ -47,6 +47,11 @@ on/off field on this model.
   `notification`, `notification2`–`notification4`, `open_door`, `positive1`–`positive6`,
   `statistic`, `thunder`, `water1`, `water2`, `win`, `win2`, `wind`, `wind_short`; category
   `alarms` with `alarm1`–`alarm13`.
-- `icon`: an icon id from developer.lametric.com/icons, or omitted.
+- `icon`: an icon id from developer.lametric.com/icons, or omitted. A frame with an icon and an
+  empty `text`, or no `text`, is accepted (201) and shows the icon alone.
+- The font has no emoji: they are not drawn. The public catalog is listed by
+  `GET https://developer.lametric.com/api/v2/icons?page=<n>&page_size=<n>&fields=id,title,code,type`
+  (`type` `movie` for animated, code `a<id>`, else `i<id>`; its `search` parameter is ignored),
+  with a preview at `https://developer.lametric.com/content/apps/icon_thumbs/<id>.gif`.
 - `cycles`: how many times the frames scroll; 0 keeps the notification until dismissed, which the
   driver never sends.

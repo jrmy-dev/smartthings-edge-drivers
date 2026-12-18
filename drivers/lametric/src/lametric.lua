@@ -1,6 +1,8 @@
 -- The LaMetric Time's local API v2, as pure functions: what the driver reads from the clock,
 -- and the request bodies it sends. See docs/protocols/lametric.md.
 
+local EMOJI_ICONS = require "icons"
+
 local M = {}
 
 M.PORT = 4343
@@ -153,17 +155,54 @@ local function cut(text, max)
   return text:sub(1, stop)
 end
 
+-- Selectors and joiners that only shape an emoji, dropped with it.
+local EMOJI_PARTS = { [0x200D] = true, [0x20E3] = true, [0xFE0E] = true, [0xFE0F] = true }
+
+-- `text` without the emoji the clock cannot draw, and the icon of the first one in EMOJI_ICONS.
+-- Unmapped emoji in the BMP (such as U+2728) stay: they share ranges with symbols the font has.
+-- Code points past the BMP are all pictographs here, so they go even when unmapped; text that
+-- is not valid UTF-8 is left alone.
+local function take_emoji(text)
+  local kept, icon, dropped = {}, nil, false
+  local ok = pcall(function()
+    for _, cp in utf8.codes(text) do
+      local mapped = EMOJI_ICONS[cp]
+      if mapped then
+        icon = icon or mapped
+        dropped = true
+      elseif cp < 0x10000 and not EMOJI_PARTS[cp] then
+        kept[#kept + 1] = utf8.char(cp)
+      else
+        dropped = true
+      end
+    end
+  end)
+  if not ok or not dropped then return text, nil end
+  -- The space each side of a dropped emoji would leave a double space.
+  return (table.concat(kept):gsub("  +", " ")), icon
+end
+
 -- The notification for `text`, with the settings from the device's preferences:
 -- icon (an icon id such as "i2867" or "a7956", or empty), sound ("none" or a sound name),
 -- priority ("info", "warning" or "critical") and cycles (how many times it scrolls).
+-- An icon id in brackets in the text, such as "[a230]", wins over the first emoji's icon,
+-- which wins over the preference; either may be the whole text.
 function M.notification(text, prefs)
   if type(text) ~= "string" then return nil, "the notification has no text" end
+  local icon
+  text = text:gsub("%[([ai]%d+)%]", function(id)
+    icon = icon or id
+    return ""
+  end)
+  local emoji_icon
+  text, emoji_icon = take_emoji(text)
+  icon = icon or emoji_icon
   text = cut(trim(text), M.MAX_TEXT)
-  if text == "" then return nil, "the notification text is empty" end
+  if text == "" and not icon then return nil, "the notification text is empty" end
   prefs = prefs or {}
+  if not icon and type(prefs.icon) == "string" and trim(prefs.icon) ~= "" then icon = trim(prefs.icon) end
   local frame = { text = text }
-  local icon = type(prefs.icon) == "string" and trim(prefs.icon) or ""
-  if icon ~= "" then frame.icon = icon end
+  if icon then frame.icon = icon end
   local cycles = math.tointeger(prefs.cycles) or 1
   if cycles < 1 then cycles = 1 end
   local model = { cycles = cycles, frames = { frame } }

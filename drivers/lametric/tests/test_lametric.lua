@@ -95,6 +95,36 @@ return {
     h.eq(select(3, lametric.notification("x", { sound = "none", icon = "" })).model, { cycles = 1, frames = { { text = "x" } } }, "none")
   end },
 
+  { "an emoji becomes the frame's icon and leaves the text", function()
+    local frame = select(3, lametric.notification("Test \u{2764}\u{FE0F}")).model.frames[1]
+    h.eq(frame, { text = "Test", icon = "a230" }, "heart with selector")
+    frame = select(3, lametric.notification("\u{1F6AA} Porte \u{1F525} ouverte", { icon = "i2867" })).model.frames[1]
+    h.eq(frame, { text = "Porte ouverte", icon = "a9766" }, "first emoji wins over the preference")
+    frame = select(3, lametric.notification("Salut \u{1F44B}\u{1F3FD} \u{1F984}")).model.frames[1]
+    h.eq(frame, { text = "Salut", icon = "i109" }, "skin tone and unmapped emoji dropped")
+    frame = select(3, lametric.notification("Caf\u{E9} \u{2192} pr\u{EA}t")).model.frames[1]
+    h.eq(frame, { text = "Caf\u{E9} \u{2192} pr\u{EA}t" }, "accents and arrows kept")
+    frame = select(3, lametric.notification("\u{2764}\u{FE0F}")).model.frames[1]
+    h.eq(frame, { text = "", icon = "a230" }, "emoji only")
+    h.eq(select(3, lametric.notification("bad \xff\u{1F525}")).model.frames[1], { text = "bad \xff\u{1F525}" }, "invalid UTF-8 untouched")
+    h.eq(select(3, lametric.notification("a  b")).model.frames[1], { text = "a  b" }, "spaces kept without emoji")
+    h.eq(select(3, lametric.notification("\u{1F984} \u{1F525}")).model.frames[1], { text = "", icon = "a7756" }, "first emoji with an icon")
+  end },
+
+  { "an icon id in brackets wins over emoji and preference", function()
+    local frame = select(3, lametric.notification("[a2867] Bonne ann\u{E9}e \u{1F384}", { icon = "i1" })).model.frames[1]
+    h.eq(frame, { text = "Bonne ann\u{E9}e", icon = "a2867" }, "bracketed id")
+    h.eq(select(3, lametric.notification("[i94]")).model.frames[1], { text = "", icon = "i94" }, "id only")
+    h.eq(select(3, lametric.notification("[x12] ok")).model.frames[1], { text = "[x12] ok" }, "not an id")
+    h.eq({ lametric.notification("  ", { icon = "i94" }) }, { nil, "the notification text is empty" }, "preference alone is not enough")
+  end },
+
+  { "every emoji maps to a catalog id", function()
+    for cp, id in pairs(require "icons") do
+      h.eq(math.type(cp) == "integer" and type(id) == "string" and id:match("^[ai]%d+$") ~= nil, true, string.format("U+%X", cp))
+    end
+  end },
+
   { "a notification refuses no text and unknown sounds", function()
     h.eq({ lametric.notification("   ") }, { nil, "the notification text is empty" }, "empty")
     h.eq({ lametric.notification(nil) }, { nil, "the notification has no text" }, "nil")

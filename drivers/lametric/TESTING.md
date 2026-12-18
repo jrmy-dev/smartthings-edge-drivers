@@ -7,7 +7,8 @@ ST_LUA_LIBS=<path to lua_libs-api_v21> drivers/lametric/tests/run.sh
 In Docker (alpine, Lua 5.3, luasocket, LuaSec, openssl), as for the other drivers:
 - `tests/test_lametric.lua`: `src/lametric.lua` against the recorded device answer in
   `tests/fixtures/` (an LM 37X8, anonymised): values, the Basic authorization, command and
-  notification bodies (sounds, priorities, icons, cycles, empty and long text), poll outcomes,
+  notification bodies (sounds, priorities, icons, emoji and bracketed icon ids, cycles, empty and
+  long text), poll outcomes,
   changed values.
 - `tests/client_smoke.lua`: `src/client.lua` against `tests/fake_clock.lua` over real TLS, with
   expired self-signed certificates made for the run by `tests/make_certs.sh` (no key is
@@ -21,9 +22,9 @@ Keep `smartthings edge:drivers:logcat <driverId> --hub-address <hub IP>` open; e
 starts with `lametric:`.
 
 ### Setup
-- [ ] Scan: one "LaMetric Time" device; a second scan before its settings are filled creates
+- [x] Scan: one "LaMetric Time" device; a second scan before its settings are filled creates
       nothing.
-- [ ] IP address and API key saved: "pinned the clock's certificate key", the device online with
+- [x] IP address and API key saved: "pinned the clock's certificate key", the device online with
       the clock's volume, brightness, mode and screensaver.
 - [ ] Wrong API key: "the clock refused the API key", the device offline; the right key brings it
       back.
@@ -33,11 +34,12 @@ starts with `lametric:`.
 - [ ] Clock unplugged: offline after about 90 s; plugged back: online.
 
 ### Commands
-- [ ] Volume slider, volume up and down.
-- [ ] Brightness level (switches to Manual), Auto and Manual.
-- [ ] Screensaver on and off.
-- [ ] Next and previous app.
-- [ ] A routine notification without sound, then with a sound, then an accented text.
+- [x] Volume slider, volume up and down.
+- [x] Brightness level (switches to Manual), Auto and Manual.
+- [x] Screensaver on and off.
+- [x] Next and previous app.
+- [x] A routine notification without sound, then with a sound, then an accented text.
+- [x] A notification with an emoji (its animated icon, text without it), then `[a2867] text`.
 
 ### Pinning
 - [ ] IP set to another HTTPS device on the LAN: "nothing was sent", the device offline;

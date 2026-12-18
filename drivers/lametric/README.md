@@ -10,7 +10,9 @@ The device "LaMetric Time" exposes:
 - `notification`: routines can show a text on the clock (routine action "Notification",
   "Send a message" depending on the app). Sound, priority, icon and number of scrolls come from
   the device's settings; there is **no sound by default**;
-- `audioVolume`: the volume, 0 to 100 %. The app's buttons move it by 5;
+- `audioVolume`: the volume, 0 to 100 %. The app's buttons move it by 5 from the value the app
+  shows, which changes only once the clock has answered: presses in quick succession count as
+  one, so wait for the value to move before pressing again;
 - the component "Brightness" (`switchLevel` and `mode`): the display brightness, and Auto (the
   light sensor) or Manual. Setting a level switches to Manual, as the LaMetric app does. The
   clock keeps the level within its own limit (2 % at the least on an LM 37X8);
@@ -62,15 +64,26 @@ smartthings edge:drivers:install <driverId> --hub <hubId> --channel <channelId>
 
 ## Notifications from a routine
 Add the clock to a routine's actions and pick the notification action, then type the text.
-Accented and non-Latin characters are sent as is; the clock shows the ones its font has. The
-device's settings choose:
+Accented and non-Latin characters are sent as is; the clock shows the ones its font has.
+
+The clock cannot draw emoji. The first emoji of the text that has an icon becomes the
+notification's icon, animated where the catalog has one (for example ❤️ 🚪 🔔 💡 🔥 ☀️ 🌧️ ❄️ 🎄
+🎂 📦 ⚠️ ✅); [`src/icons.lua`](src/icons.lua) lists the 136 that have one. Those are taken out of
+the text, as is every other emoji outside the font's range; the few older symbols without an
+icon, such as ✨, are sent as is. For any other icon, put its id in brackets anywhere in the text: `[a2867] Bonne année`.
+Ids are on [developer.lametric.com/icons](https://developer.lametric.com/icons): `a` for animated,
+`i` for static. An emoji or bracketed id alone, with no text, shows just the icon.
+
+The device's settings choose:
 - **Notification sound**: none (default), one of the notification sounds, or `alarm1` to
   `alarm13`;
 - **Notification priority**: Info is not shown while the screensaver is on; Warning interrupts
   info notifications; Critical interrupts both and shows even over the screensaver;
 - **Notification icon**: an icon id from [developer.lametric.com/icons](https://developer.lametric.com/icons),
-  e.g. `i2867`, or empty;
-- **Notification cycles**: how many times the text scrolls.
+  e.g. `i2867`, or empty; used when the text has no emoji or bracketed id;
+- **Notification cycles**: how many times the text scrolls, 1 by default: the notification
+  scrolls once, then the clock goes back to its app. Raise it for text meant to be read from
+  across the room.
 
 A notification is sent once and never retried, so it cannot show twice.
 
